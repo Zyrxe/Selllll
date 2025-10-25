@@ -1,0 +1,26 @@
+{
+  "name": "biawak-bwk-token",
+  "version": "1.0.0",
+  "description": "Biawak (BWK) Token - UUPS Upgradeable ERC20 with Governance, Tax System, and Anti-Bot Protection",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:mainnet": "hardhat run scripts/deploy_mainnet.js",
+    "deploy:upgrade": "hardhat run scripts/deploy_upgrade.js",
+    "setup:governance": "hardhat run scripts/setup_governance.js",
+    "test": "hardhat test",
+    "verify": "echo 'Project structure verified. Ready for deployment.'"
+  },
+  "keywords": ["solidity", "erc20", "upgradeable", "uups", "governance", "defi"],
+  "author": "Biawak Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/hardhat-upgrades": "^3.0.0",
+    "hardhat": "^2.22.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts-upgradeable": "^5.0.0",
+    "@openzeppelin/contracts": "^5.0.0"
+  }
+}

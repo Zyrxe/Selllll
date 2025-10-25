@@ -1,0 +1,6 @@
+{
+  "burnBP": 200,
+  "rewardBP": 200,
+  "treasuryBP": 100,
+  "description": "Tax rates in basis points (BP). 1 BP = 0.01%. Total tax = 500 BP = 5%"
+}
