@@ -17,45 +17,41 @@ async function main() {
   const antiBotAddress = await antiBot.getAddress();
   console.log("AntiBot deployed to:", antiBotAddress);
   
-  console.log("\n2. Deploying RewardDistributor...");
+  console.log("\n2. Deploying RewardDistributor (uninitialized)...");
   const RewardDistributor = await ethers.getContractFactory("RewardDistributor");
   const rewardDistributorProxy = await upgrades.deployProxy(
     RewardDistributor,
-    [ethers.ZeroAddress],
-    { kind: "uups" }
+    { kind: "uups", initializer: false }
   );
   await rewardDistributorProxy.waitForDeployment();
   const rewardDistributorAddress = await rewardDistributorProxy.getAddress();
   console.log("RewardDistributor deployed to:", rewardDistributorAddress);
   
-  console.log("\n3. Deploying Treasury...");
+  console.log("\n3. Deploying Treasury (uninitialized)...");
   const Treasury = await ethers.getContractFactory("Treasury");
   const treasuryProxy = await upgrades.deployProxy(
     Treasury,
-    [ethers.ZeroAddress],
-    { kind: "uups" }
+    { kind: "uups", initializer: false }
   );
   await treasuryProxy.waitForDeployment();
   const treasuryAddress = await treasuryProxy.getAddress();
   console.log("Treasury deployed to:", treasuryAddress);
   
-  console.log("\n4. Deploying LiquidityManager...");
+  console.log("\n4. Deploying LiquidityManager (uninitialized)...");
   const LiquidityManager = await ethers.getContractFactory("LiquidityManager");
   const liquidityManager = await upgrades.deployProxy(
     LiquidityManager,
-    [ethers.ZeroAddress],
-    { kind: "uups" }
+    { kind: "uups", initializer: false }
   );
   await liquidityManager.waitForDeployment();
   const liquidityManagerAddress = await liquidityManager.getAddress();
   console.log("LiquidityManager deployed to:", liquidityManagerAddress);
   
-  console.log("\n5. Deploying TokenVesting...");
+  console.log("\n5. Deploying TokenVesting (uninitialized)...");
   const TokenVesting = await ethers.getContractFactory("TokenVesting");
   const tokenVesting = await upgrades.deployProxy(
     TokenVesting,
-    [ethers.ZeroAddress],
-    { kind: "uups" }
+    { kind: "uups", initializer: false }
   );
   await tokenVesting.waitForDeployment();
   const tokenVestingAddress = await tokenVesting.getAddress();

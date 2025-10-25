@@ -13,12 +13,12 @@ contract BWKTimelock is Initializable, TimelockControllerUpgradeable, UUPSUpgrad
         address[] memory proposers,
         address[] memory executors,
         address admin
-    ) public initializer {
+    ) public override initializer {
         __TimelockController_init(minDelay, proposers, executors, admin);
         __UUPSUpgradeable_init();
     }
     
     function _authorizeUpgrade(address newImplementation) internal override {
-        require(hasRole(TIMELOCK_ADMIN_ROLE, msg.sender), "BWKTimelock: must have admin role");
+        require(hasRole(DEFAULT_ADMIN_ROLE, msg.sender), "BWKTimelock: must have admin role");
     }
 }

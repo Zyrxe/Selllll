@@ -180,9 +180,5 @@ contract BWKToken is
         return "mode=timestamp";
     }
     
-    function nonces(address owner) public view override(ERC20VotesUpgradeable, NoncesUpgradeable) returns (uint256) {
-        return super.nonces(owner);
-    }
-    
     function _authorizeUpgrade(address newImplementation) internal override onlyGovernance {}
 }
