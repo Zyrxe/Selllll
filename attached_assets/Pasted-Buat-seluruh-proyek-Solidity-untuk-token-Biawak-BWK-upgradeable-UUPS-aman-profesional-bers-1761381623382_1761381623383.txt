@@ -1,0 +1,114 @@
+Buat seluruh proyek Solidity untuk token **Biawak (BWK)**, upgradeable UUPS, aman, profesional, bersih, dan langsung aktif setelah deploy. Gunakan **Solidity ^0.8.26** dan **OpenZeppelin Upgradeable v5.x**. Buat semua file proyek lengkap sesuai struktur berikut, dengan detail tiap kontrak, library, interface, script, config, dan docs. Sertakan event penting, role-based access, anti-bot, timelock, dan governance. Semua aksi kritikal harus melalui **GOVERNANCE_ROLE** atau timelock. Fitur token dan pajak harus langsung aktif setelah deploy.  
+
+1. **contracts/BWKToken.sol**  
+   - ERC20Upgradeable, nama **Biawak (BWK)**, total supply 1,000,000,000,000.  
+   - Pajak transaksi otomatis: 2% burn, 2% reward, 1% treasury.  
+   - Distribusi awal: Team 15%, Staking 30%, Treasury 10%, Liquidity 1%, Marketing 10%, Airdrop 10%, DevFund 10%, Burn 5%, Reserve 9%.  
+   - Fitur: `excludeFromFee(address)`, `setFeeRates(uint256 burnBP, uint256 rewardBP, uint256 treasuryBP)`, `updateTreasuryAddress(address)`, `updateRewardDistributor(address)`, `pause()`, `unpause()`.  
+   - `_authorizeUpgrade(address)` hanya oleh **GOVERNANCE_ROLE**.  
+   - AntiBot protection (cooldown, launch mode, blacklist/whitelist).  
+   - Modifier `onlyGovernance`.  
+   - Event untuk semua perubahan penting.  
+
+2. **contracts/BWKTokenV2.sol**  
+   - Upgrade BWKToken.  
+   - Fungsi baru: `emergencyRecoverTokens(address token, uint256 amount)`, `toggleFeature(bytes32 featureName)`, `updateRewardDistributor(address newDistributor)`.  
+   - `_authorizeUpgrade()` tetap hanya oleh **GOVERNANCE_ROLE**.  
+
+3. **contracts/TokenVesting.sol**  
+   - Linear vesting untuk Team & DevFund.  
+   - Parameter: beneficiary, start, cliff, duration, totalAmount.  
+   - Fungsi `claim()` hanya setelah cliff.  
+   - Gunakan ReentrancyGuard dan SafeERC20Upgradeable.  
+
+4. **contracts/RewardDistributor.sol**  
+   - Fungsi: `addReward(uint256 amount)`, `distributeRewards(address[] recipients)`.  
+   - Track cumulative rewards.  
+   - Hanya BWKToken atau governance yang bisa panggil.  
+
+5. **contracts/Treasury.sol**  
+   - Menyimpan pajak treasury (1%).  
+   - Role: **TREASURY_ROLE**, **GOVERNANCE_ROLE**.  
+   - Fungsi: `spendForMarketing()`, `fundStaking()`, `buybackTokens()`, `releaseFunds()`.  
+   - Semua aksi lewat timelock/governance.  
+
+6. **contracts/LiquidityManager.sol**  
+   - Fungsi: `addLiquidity()`, `removeLiquidity()`.  
+   - Gunakan ReentrancyGuard.  
+   - Hanya governance yang bisa akses.  
+
+7. **contracts/AntiBot.sol**  
+   - Cooldown 5 detik antar transaksi.  
+   - Launch mode aktif 5 menit pertama.  
+   - Blacklist / Whitelist.  
+   - Event `AntiBotTriggered(address)`.  
+
+8. **contracts/Security.sol**  
+   - Fungsi darurat: `emergencyPause()`, `recoverERC20(address)`.  
+   - Role: **GOVERNANCE_ROLE**.  
+   - Semua aksi lewat timelock.  
+   - Event `SecurityTriggered(string)`.  
+
+9. **contracts/governance/Voting.sol**  
+   - ERC20VotesUpgradeable.  
+   - Fungsi: `createProposal()`, `vote()`, `queue()`, `execute()`.  
+   - Quorum 4%, VotingDelay 1 hari, VotingPeriod 7 hari.  
+   - Terhubung ke TimelockController.  
+
+10. **contracts/governance/TimelockController.sol**  
+    - Gunakan TimelockControllerUpgradeable.  
+    - Minimal delay 2 hari.  
+    - Role-based execution untuk governance.  
+
+11. **contracts/interfaces/IRewardDistributor.sol**  
+    - Fungsi: `addReward(uint256)`, `distributeRewards(address[])`.  
+
+12. **contracts/interfaces/ILiquidityManager.sol**  
+    - Fungsi: `addLiquidity(uint256 tokenAmount, uint256 ethAmount)`, `removeLiquidity(uint256 liquidity)`.  
+
+13. **contracts/libraries/SafeMath.sol**  
+    - Fungsi matematika aman: add, sub, mul, div (unchecked aman).  
+
+14. **contracts/libraries/TokenUtils.sol**  
+    - Fungsi bantu: `calcFee(uint256 amount, uint256 bp)`, `safeTransfer(address token, address to, uint256 amount)`, `safeBurn(address token, uint256 amount)`.  
+
+15. **contracts/libraries/PercentageMath.sol**  
+    - Hitung persentase basis poin: `percentOf(uint256 amount, uint256 bp)`.  
+
+16. **scripts/deploy_mainnet.js**  
+    - Deploy BWKToken via UUPS proxy.  
+    - Jalankan `initialize()` langsung agar kontrak aktif.  
+    - Transfer **UPGRADER_ROLE** ke governance timelock.  
+
+17. **scripts/deploy_upgrade.js**  
+    - Upgrade ke BWKTokenV2 via UUPS proxy menggunakan Hardhat upgrade plugin.  
+
+18. **scripts/setup_governance.js**  
+    - Inisialisasi governance role, voting, dan timelock controller.  
+
+19. **config/taxRates.json**  
+{
+“burnBP”: 200,
+“rewardBP”: 200,
+“treasuryBP”: 100
+}
+20. **docs/tokenomics.md**  
+    - Jelaskan total supply 1T, pajak 5% (2% burn, 2% reward, 1% treasury), distribusi, 
+
+fungsi tiap alokasi.  
+
+21. **docs/deployment_guide.md**  
+    - Panduan deploy di Remix & Hardhat.  
+    - Compile ^0.8.26.  
+    - Deploy BWKToken via Proxy.  
+    - Jalankan `initialize()`.  
+    - Atur governance role, timelock, dan upgrade system.  
+    - Kontrak langsung aktif tanpa harus deploy ulang.  
+
+**Tambahan penting:**  
+- Semua kontrak harus **upgradeable UUPS**, aman, profesional, bersih.  
+- Semua aksi kritikal melalui **GOVERNANCE_ROLE/timelock**.  
+- Event penting tercatat.  
+- Fitur anti-bot, pajak, reward, treasury, vesting, dan liquidity langsung aktif setelah deploy.  
+- Gunakan library OpenZeppelin Upgradeable v5.x dan ReentrancyGuard/SafeERC20 di tempat yang tepat.  
+- Semua perhitungan persentase dan fee harus akurat menggunakan basis poin.  
